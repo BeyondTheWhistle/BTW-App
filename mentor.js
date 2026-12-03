@@ -1,0 +1,8 @@
+const mentorDefaults={bookingUrl:'https://calendly.com/toles-brittney/beyond-the-whistle-free-discovery-session'};
+state.mentor=Object.assign({},mentorDefaults,state.mentor||{});
+function bookingView(){
+return `<h1>Personal mentorship</h1><section class="green"><h2>Your first session is free</h2><p>30 minutes · Google Meet · Monday–Friday, 6–8 PM Eastern</p><p>Discuss your goals, faith, identity, athletics and purpose.</p><a class="booking-cta" href="${esc(mentorDefaults.bookingUrl)}" target="_blank" rel="noopener noreferrer">Book your free discovery session</a><p class="notice">Calendly handles real-time availability, scheduling and confirmations. For minors, parent or guardian consent is required.</p></section><section><h2>Ongoing mentorship</h2><p>Individual — $30<br>Biweekly — $55/month<br>Weekly — $100/month<br>90-day — $275</p><p>Paid booking options are not yet enabled. Ask about them during your discovery session.</p></section>${btn('Dashboard','Open mentor dashboard (demo)')}`;
+}
+function dashboard(){
+return `<h1>Mentor dashboard</h1><section><h2>Live appointments</h2><p>Book and manage real appointments in Calendly. This prototype does not automatically synchronize client records, payment data or notes.</p><a class="booking-cta" href="https://calendly.com/app/scheduled_events/user/me" target="_blank" rel="noopener noreferrer">Manage appointments in Calendly</a></section><section><h2>Calendar</h2><p>Monday–Friday, 6–8 PM ET. Calendar conflict detection and syncing must be configured in Calendly separately.</p><a href="https://calendly.com/app/calendar_connections" target="_blank" rel="noopener noreferrer">Calendar settings</a></section>${btn('Mentor','Return to athlete booking')}`;
+}
